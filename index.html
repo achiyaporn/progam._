@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบบริหารจัดการเอกสาร (DMS)</title>
+    <style>
+        /* การตั้งค่าฟอนต์และธีมหลักของหน้าเว็บ */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+
+        /* สไตล์ของกล่องเนื้อหา (Card) */
+        .card {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #34495e;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 8px;
+        }
+
+        /* สไตล์ของฟอร์มกรอกข้อมูล */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        input[type="text"], select, input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        /* สไตล์ปุ่มต่างๆ */
+        .btn {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-success {
+            background-color: #2ecc71;
+        }
+
+        .btn-success:hover {
+            background-color: #27ae60;
+        }
+
+        .btn-danger {
+            background-color: #e74c3c;
+            padding: 5px 10px;
+            font-size: 0.85rem;
+        }
+
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+
+        /* จัดระเบียบโซนค้นหา */
+        .search-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 15px;
+        }
+
+        /* สไตล์ตารางแสดงเอกสาร */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            color: #2c3e50;
+        }
+
+        tr:hover {
+            background-color: #f1f2f6;
+        }
+
+        .badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: white;
+        }
+
+        .bg-work { background-color: #f1c40f; color: #333; }
+        .bg-finance { background-color: #9b59b6; }
+        .bg-personal { background-color: #34495e; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>📁 ระบบบริหารจัดการเอกสาร (Document Management System)</h1>
+
+        <div class="card">
+            <div class="card-title">➕ เพิ่มเอกสารใหม่เข้าสู่ระบบ</div>
+            <form action="#" method="POST" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="doc-name">ชื่อเอกสาร / หัวข้อ</label>
+                    <input type="text" id="doc-name" placeholder="ระบุชื่อเอกสาร เช่น รายงานการประชุมประจำเดือน" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="doc-category">หมวดหมู่เอกสาร</label>
+                    <select id="doc-category">
+                        <option value="work">งานทั่วไป / บริหาร</option>
+                        <option value="finance">การเงิน / บัญชี</option>
+                        <option value="personal">เอกสารส่วนตัว</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="file-upload">เลือกไฟล์เอกสาร (PDF, Word, Excel, รูปภาพ)</label>
+                    <input type="file" id="file-upload" required>
+                </div>
+
+                <button type="submit" class="btn btn-success">📤 อัปโหลดและบันทึก</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="card-title">🔍 ค้นหาเอกสาร</div>
+            <div class="search-grid">
+                <input type="text" placeholder="พิมพ์ชื่อเอกสารที่ต้องการค้นหา...">
+                <select>
+                    <option value="">ทุกหมวดหมู่</option>
+                    <option value="work">งานทั่วไป / บริหาร</option>
+                    <option value="finance">การเงิน / บัญชี</option>
+                    <option value="personal">เอกสารส่วนตัว</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">📄 รายการเอกสารทั้งหมดในระบบ</div>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>รหัส</th>
+                            <th>ชื่อเอกสาร</th>
+                            <th>หมวดหมู่</th>
+                            <th>วันที่อัปโหลด</th>
+                            <th>จัดการเอกสาร</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>DOC-001</td>
+                            <td><strong>รายงานประชุมวิชาการ_มิย26.pdf</strong></td>
+                            <td><span class="badge bg-work">งานทั่วไป / บริหาร</span></td>
+                            <td>18 มิ.ย. 2026</td>
+                            <td>
+                                <button class="btn" style="padding: 5px 10px; font-size: 0.85rem;">ดาวน์โหลด</button>
+                                <button class="btn btn-danger">ลบ</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>DOC-002</td>
+                            <td><strong>ใบเสร็จค่าอุปกรณ์สำนักงาน_06.xlsx</strong></td>
+                            <td><span class="badge bg-finance">การเงิน / บัญชี</span></td>
+                            <td>15 มิ.ย. 2026</td>
+                            <td>
+                                <button class="btn" style="padding: 5px 10px; font-size: 0.85rem;">ดาวน์โหลด</button>
+                                <button class="btn btn-danger">ลบ</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
